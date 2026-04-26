@@ -1,1 +1,36 @@
-
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+env/
+.venv/
+ml/model.pkl
+ml/__pycache__/
+ 
+# Node / Frontend
+node_modules/
+Frontend/node_modules/
+backend/node_modules/
+dist/
+build/
+.vite/
+ 
+# Environment
+.env
+.env.local
+.env.*.local
+backend/.env
+ 
+# Dataset (do not commit raw data)
+*.csv
+ml/*.csv
+ 
+# OS
+.DS_Store
+Thumbs.db
+ 
+# Editor
+.vscode/
+.idea/
