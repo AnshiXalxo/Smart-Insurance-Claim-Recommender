@@ -26,6 +26,104 @@ You fill in your age, BMI, and smoking status — the ML model runs a linear reg
 | Backend  | Node.js, Express, CORS            |
 | ML       | Python, scikit-learn, pandas, NumPy, joblib |
 
+### 1. Clone the repo
+ 
+```bash
+git clone https://github.com/YOUR_USERNAME/smart-insurance-claim-recommender.git
+cd smart-insurance-claim-recommender
+```
+ 
+---
+ 
+### 2. Set up the ML model
+ 
+```bash
+cd ml
+pip install -r requirements.txt
+```
+ 
+Point the script at your dataset by setting an environment variable:
+ 
+```bash
+# Windows
+set DATASET_DIR=C:\path\to\your\insurance-data
+ 
+# Mac/Linux
+export DATASET_DIR=/path/to/your/insurance-data
+```
+ 
+Train the model (this saves `ml/model.pkl`):
+ 
+```bash
+python main.py train
+```
+ 
+Test a prediction manually:
+ 
+```bash
+echo '{"age": 35, "bmi": 26.5, "smoker": 0}' | python main.py predict
+```
+ 
+---
+ 
+### 3. Run the backend
+ 
+```bash
+cd backend
+npm install
+cp .env.example .env   # edit if needed
+npm run dev
+```
+ 
+The API will be running at `http://localhost:5000`.
+ 
+---
+ 
+### 4. Run the frontend
+ 
+```bash
+cd Frontend
+npm install
+npm run dev
+```
+ 
+Open `http://localhost:5173` in your browser.
+ 
+---
+ 
+## API
+ 
+### `POST /api/claim/predict`
+ 
+**Request body:**
+```json
+{
+  "age": 35,
+  "bmi": 26.5,
+  "smoker": 0
+}
+```
+ 
+**Response:**
+```json
+{
+  "predictedClaim": 8432,
+  "recommendedPlan": "Basic Plan"
+}
+```
+ 
+**Plan thresholds:**
+- `< $10,000` → Basic Plan
+- `$10,000 – $20,000` → Silver Plan
+- `> $20,000` → Gold Plan
+---
+ 
+### `GET /health`
+ 
+Returns `{ "status": "ok" }` — useful for checking if the server is up.
+ 
+---
+
 ## How the prediction works
  
 The ML model is a simple **Linear Regression** trained on three features:
